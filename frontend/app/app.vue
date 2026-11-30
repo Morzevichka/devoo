@@ -1,6 +1,7 @@
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+    <div class="flex w-full justify-center">
+        <h1>
+            Hello
+        </h1>
+    </div>
 </template>
