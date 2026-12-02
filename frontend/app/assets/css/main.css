@@ -3,5 +3,25 @@
 @tailwind utilities;
 
 @layer base {
+  :root { color-scheme: light; }
+  /* Keep the Nuxt dev overlay host from adding an empty 24px line below the app. */
+  body > devframes-onboard { position: fixed; bottom: 0; }
+  body { @apply bg-background font-sans text-body text-foreground; }
+  h1, h2, h3, h4, h5 { @apply font-medium; }
+  h1 { @apply text-page; }
+  h2 { @apply text-section; }
+  h3 { @apply text-panel; }
+  h4 { @apply text-body; }
+  h5 { @apply text-ui; }
+  small { @apply text-meta; }
+  :focus-visible { outline: 2px solid theme("colors.ring"); outline-offset: 3px; }
+}
 
+@layer components {
+  .index-container { @apply mx-auto max-w-site px-5 md:px-12; }
+  .heading-display { @apply text-display; }
+  .form-stack { @apply grid gap-4; }
+  .form-error { @apply border-l-2 border-destructive pl-3 text-ui; }
+  .ui-panel { @apply rounded-panel border border-border bg-background; }
+  .ui-window { @apply rounded-card border border-border bg-background shadow-window; }
 }
