@@ -6,7 +6,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
-import ru.morzevichka.devoo.exception.user.UserNotFoundException;
+import ru.morzevichka.devoo.exception.entity.EntityNotFoundException;
 import ru.morzevichka.devoo.model.User;
 import ru.morzevichka.devoo.service.UserService;
 
@@ -21,8 +21,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         try {
             User user = userService.getByEmailOrLogin(username, username);
             return new CustomUserDetails(user);
-        } catch (UserNotFoundException e) {
-            throw new UsernameNotFoundException(e.getMessage());
+        } catch (EntityNotFoundException ex) {
+            throw new UsernameNotFoundException(ex.getMessage());
         }
     }
 }

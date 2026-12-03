@@ -3,8 +3,8 @@ package ru.morzevichka.devoo.service.impl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import ru.morzevichka.devoo.exception.user.UserAlreadyExistsException;
-import ru.morzevichka.devoo.exception.user.UserNotFoundException;
+import ru.morzevichka.devoo.exception.entity.EntityAlreadyExistsException;
+import ru.morzevichka.devoo.exception.entity.EntityNotFoundException;
 import ru.morzevichka.devoo.model.User;
 import ru.morzevichka.devoo.model.UserRole;
 import ru.morzevichka.devoo.repository.UserRepository;
@@ -22,25 +22,25 @@ public class UserServiceImpl implements UserService {
     @Override
     public User getById(UUID id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
     }
 
     @Override
     public User getByEmail(String email) {
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
     }
 
     @Override
     public User getByEmailOrLogin(String email, String login) {
         return userRepository.findByEmailOrLogin(email, login)
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
     }
 
     @Override
     public User create(String email, String login, String firstName, String lastName, String password, UserRole role) {
         if (userRepository.existsByEmailOrLogin(email, login)) {
-            throw new UserAlreadyExistsException("User exists");
+            throw new EntityAlreadyExistsException("User exists");
         }
 
         User user = User.builder()
@@ -63,11 +63,11 @@ public class UserServiceImpl implements UserService {
         User user = getById(id);
 
         if (!user.getEmail().equals(email) && userRepository.existsByEmail(email)) {
-            throw new UserAlreadyExistsException("User exists");
+            throw new EntityAlreadyExistsException("User exists");
         }
 
         if (!user.getLogin().equals(login) && userRepository.existsByLogin(login)) {
-            throw new UserAlreadyExistsException("User exists");
+            throw new EntityAlreadyExistsException("User exists");
         }
 
         user.setEmail(email);

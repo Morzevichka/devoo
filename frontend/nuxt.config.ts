@@ -7,7 +7,15 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:8081/api',
     },
   },
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxt/icon'],
+  icon: { 
+    size: '18px',
+    mode: 'svg',
+    provider: 'server',
+    serverBundle: {
+      collections: ['mdi']
+    } 
+  },
   tailwindcss: {
     cssPath: ["@/assets/css/main.css", {injectPosition: "first"}]
   },

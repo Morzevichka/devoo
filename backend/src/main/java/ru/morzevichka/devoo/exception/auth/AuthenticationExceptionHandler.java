@@ -12,7 +12,6 @@ import ru.morzevichka.devoo.exception.ErrorResponse;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
 public class AuthenticationExceptionHandler {
-
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> badCredentialsHandler(BadCredentialsException ex) {
         return ErrorResponse.buildResponse(ex, HttpStatus.UNAUTHORIZED);

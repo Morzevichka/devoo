@@ -1,4 +1,4 @@
-package ru.morzevichka.devoo.exception.user;
+package ru.morzevichka.devoo.exception.entity;
 
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -10,15 +10,15 @@ import ru.morzevichka.devoo.exception.ErrorResponse;
 
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice
-public class UserExceptionHandler {
+public class EntityExceptionHandler {
 
-    @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> alreadyExistsHandler(UserAlreadyExistsException ex) {
+    @ExceptionHandler(EntityAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> alreadyExistsHandler(EntityAlreadyExistsException ex) {
         return ErrorResponse.buildResponse(ex, HttpStatus.CONFLICT);
     }
 
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorResponse> notFoundHandler(UserNotFoundException ex) {
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity<ErrorResponse> notFoundHandler(EntityNotFoundException ex) {
         return ErrorResponse.buildResponse(ex, HttpStatus.NOT_FOUND);
     }
 }

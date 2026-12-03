@@ -30,7 +30,7 @@ onMounted(() => {
       <div class="relative isolate mb-16 pb-10">
         <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-3/4 rounded-panel bg-aurora blur-xl">
         </div>
-        <InfraPreview />
+        <LandingInfraPreview />
       </div>
     </section>
   </main>

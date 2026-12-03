@@ -4,6 +4,7 @@ const auth = useAuth();
 const step = ref(1);
 const busy = ref(false);
 const error = ref("");
+
 const draft = reactive({
   email: "",
   login: "",
@@ -11,6 +12,7 @@ const draft = reactive({
   first_name: "",
   last_name: "",
 });
+
 const title = computed(() =>
   !props.register
     ? "Вход в Devoo"
@@ -30,7 +32,9 @@ async function changeStep(next: number) {
 
 async function submit() {
   if (busy.value) return;
+
   if (props.register && step.value === 1) return changeStep(2);
+
   busy.value = true;
   error.value = "";
 
@@ -41,18 +45,18 @@ async function submit() {
     else {
       await auth.login({ username: draft.login, password: draft.password });
     }
+
     draft.password = "";
-    await navigateTo("/");
+    await navigateTo("/dashboard");
   } catch (cause) {
     const status = (cause as { response?: Response }).response?.status;
+
     error.value =
-      status === 401
-        ? "Проверьте логин и пароль."
-        : status === 409
-          ? "Этот логин или адрес уже используется."
-          : status === 422 || status === 400
-            ? "Проверьте введённые данные."
-            : "Не удалось подключиться. Попробуйте ещё раз.";
+      status === 401 || status === 409
+        ? "Этот логин или адрес уже используется."
+        : status === 422 || status === 400
+          ? "Проверьте введённые данные."
+          : "Не удалось подключиться. Попробуйте ещё раз.";
   } finally {
     busy.value = false;
   }
@@ -61,16 +65,13 @@ async function submit() {
 
 <template>
   <AuthShell>
-    <p 
-      v-if="register" 
+    <p v-if="register"
       class="mb-3 text-center text-ui text-muted">
       Шаг {{ step }} из 2
     </p>
-    <h1
-      ref="heading"
+    <h1 ref="heading"
       tabindex="-1"
-      class="mb-8 text-center"
-    >
+      class="mb-8 text-center">
       {{ title }}
     </h1>
     <form class="form-stack" @submit.prevent="submit">
@@ -119,6 +120,7 @@ async function submit() {
       >
         {{ error }}
       </p>
+
       <UiButton type="submit" :disabled="busy">
         {{
           busy
@@ -130,23 +132,23 @@ async function submit() {
               : "Создать аккаунт"
         }}
       </UiButton>
+
       <UiButton
         variant="ghost"
         v-if="step === 2"
         type="button"
         :disabled="busy"
-        @click="changeStep(1)"
-      >
+        @click="changeStep(1)">
         Назад к данным аккаунта
       </UiButton>
     </form>
-    <template #footer
-      >{{ register ? "Уже есть аккаунт?" : "Впервые в Devoo?" }}
+    <template #footer>
+      {{ register ? "Уже есть аккаунт?" : "Впервые в Devoo?" }}
       <NuxtLink
         :to="register ? '/login' : '/register'"
-        class="font-medium text-foreground underline underline-offset-4"
-        >{{ register ? "Войти" : "Создать аккаунт" }}</NuxtLink
-      >
+        class="font-medium text-foreground underline underline-offset-4">
+        {{ register ? "Войти" : "Создать аккаунт" }}
+      </NuxtLink>
     </template>
   </AuthShell>
 </template>
