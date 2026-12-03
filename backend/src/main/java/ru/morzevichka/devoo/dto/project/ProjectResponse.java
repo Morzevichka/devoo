@@ -11,6 +11,7 @@ import java.util.UUID;
 public record ProjectResponse(
         UUID id,
         String name,
+        Integer server_count,
         @JsonProperty("created_at")
         LocalDateTime createdAt
 ) {
@@ -19,6 +20,15 @@ public record ProjectResponse(
         return ProjectResponse.builder()
                 .id(project.getId())
                 .name(project.getName())
+                .createdAt(project.getCreatedAt())
+                .build();
+    }
+
+    public static ProjectResponse fromEntity(Project project, Integer serverCount) {
+        return ProjectResponse.builder()
+                .id(project.getId())
+                .name(project.getName())
+                .server_count(serverCount)
                 .createdAt(project.getCreatedAt())
                 .build();
     }

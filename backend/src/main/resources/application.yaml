@@ -40,6 +40,9 @@ application:
       secret-key: ${JWT_SECRET_KEY}
       access-expiration: ${JWT_ACCESS_EXPIRATION:900_000}
       refresh-expiration: ${JWT_REFRESH_EXPIRATION:1_800_000}
+    crypto:
+      password: ${CRYPTO_PASSWORD}
+      salt: ${CRYPTO_SALT}
   url:
     frontend: ${FRONTEND_URL:http://localhost:3000}
 

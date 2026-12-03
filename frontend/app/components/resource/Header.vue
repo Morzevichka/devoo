@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineProps<{ showActions: boolean }>()
+defineProps<{ 
+  showActions: boolean; 
+  title: string; 
+  createLabel: string;
+}>();
+
 defineEmits<{ create: [] }>()
 
 const view = defineModel<'grid' | 'list'>({ required: true });
@@ -14,18 +19,17 @@ const views = [
 
 <template>
   <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
-    <h1>Проекты</h1>
+    <h1>{{ title }}</h1>
     <div class="flex flex-wrap items-center gap-3">
       <label class="flex items-center gap-2 rounded-control border border-border px-3 focus-within:border-accent">
         <Icon name="mdi:magnify" aria-hidden="true" class="text-muted" />
         <input v-model="search" 
           type="search" 
-          aria-label="Поиск по названию проекта"
+          aria-label="Поиск по названию"
           placeholder="Поиск по названию" 
           class="min-h-compact w-40 bg-transparent text-ui outline-none" />
       </label>
-      <div
-        v-if="showActions" aria-label="Вид проектов"
+      <div v-if="showActions" aria-label="Вид коллекции"
         class="flex rounded-control bg-surface p-1"
       >
         <UiButton v-for="item in views"
@@ -35,14 +39,16 @@ const views = [
           :aria-label="item.label"
           :title="item.label"
           :aria-pressed="view === item.id" 
-          :class="view === item.id ? 'bg-background shadow-key' : 'text-muted'" 
+          :class="view === item.id 
+            ? 'bg-background shadow-key' 
+            : 'text-muted'" 
           @click="view = item.id"
         >
           <Icon :name="item.icon" />
         </UiButton>
       </div>
       <UiButton v-if="showActions" size="compact" @click="$emit('create')">
-        Создать проект
+        {{ createLabel }}
       </UiButton>
     </div>
   </header>

@@ -1,7 +1,7 @@
 import type { ListResponse, PageResponse } from '~/types/reponse'
 
 export interface Project {
-  id: string | number
+  id: string
   name: string
   server_count: number
   created_at: string

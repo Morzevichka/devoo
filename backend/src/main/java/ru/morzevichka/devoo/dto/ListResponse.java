@@ -7,6 +7,7 @@ import java.util.function.Function;
 public record ListResponse<T>(
         Collection<T> items
 ) {
+
     public static <E, D> ListResponse<D> fromEntityCollection(Collection<E> collection, Function<E, D> mapper) {
         return new ListResponse<>(
                 collection.stream()

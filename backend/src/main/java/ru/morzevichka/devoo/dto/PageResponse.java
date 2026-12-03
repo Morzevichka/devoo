@@ -14,6 +14,17 @@ public record PageResponse<T>(
         @JsonProperty("total_pages")
         int totalPages
 ) {
+
+    public static <E, D> PageResponse<D> fromPage(Page<E> page, Collection<D> newCollection) {
+        return new PageResponse<>(
+                newCollection,
+                page.getTotalElements(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalPages()
+        );
+    }
+
     public static <E, D> PageResponse<D> fromPage(Page<E> page, Function<E, D> mapper) {
         return new PageResponse<>(
                 page.get()

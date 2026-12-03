@@ -33,25 +33,38 @@ const section = computed(() => {
   return name;
 });
 
+const router = useRouter();
+
+const labels: Record<string, string> = {
+  ...Object.fromEntries(groups.flat().map(item => [item.id, item.label])),
+  dashboard: 'Рабочее пространство',
+  servers: 'Серверы',
+  serverId: 'Сервер',
+}
+
 const breadcrumbs = computed(() => {
   const items = [{ to: '/', label: 'Главная' }]
-  if (route.name === 'dashboard-projects-id-servers') {
-    return [...items,
-      { to: '/dashboard', label: 'Рабочее пространство' },
-      { to: '/dashboard/projects', label: 'Проекты' },
-      { to: route.path, label: 'Серверы' },
-    ]
-  }
-  let path = ''
+  const current = route.matched.at(-1)
+  if (!current) return items
 
-  for (const segment of route.path.split('/').filter(Boolean)) {
-    path += '/' + segment
-    const label = segment === 'dashboard'
-      ? 'Рабочее пространство'
-      : groups.flat().find(item => item.id === segment)?.label ?? segment
-    items.push({ to: path, label })
-  }
+  const records = new Map(router.getRoutes().map(record => [record.path, record]))
+  let pattern = ''
+  for (const segment of current.path.split('/').filter(Boolean)) {
+    pattern += '/' + segment
+    const record = records.get(pattern)
+    if (!record?.name) continue
 
+    // Передаём родительской странице только параметры её маршрута.
+    const params = Object.fromEntries(
+      [...pattern.matchAll(/:(\w+)/g)].map(([, key]) => [key!, route.params[key!]!])
+    )
+    const to = router.resolve({ name: record.name, params }).path
+    const key = segment.replace(/^:/, '').split(/[(@?*+]/)[0] || segment
+    const label = typeof record.meta.breadcrumb === 'string'
+      ? record.meta.breadcrumb
+      : labels[key] ?? key.replace(/[-_]/g, ' ')
+    items.push({ to, label })
+  }
   return items
 })
 
@@ -103,7 +116,7 @@ const initials = computed(() =>
           @click="pinned = !pinned">
           <Icon aria-hidden="true" name="mdi:page-layout-sidebar-left" />
         </button>
-        <nav class="min-w-0 overflow-x-auto">
+        <nav aria-label="Хлебные крошки" class="min-w-0 overflow-x-auto">
           <ol class="flex items-center gap-2 whitespace-nowrap text-ui">
             <li v-for="(crumb, index) in breadcrumbs" :key="crumb.to" class="flex items-center gap-2">
               <span v-if="index" aria-hidden="true" class="text-muted">/</span>
